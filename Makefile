@@ -1,13 +1,29 @@
+
 NVCC ?= nvcc
 ARCH ?= -arch=sm_86
 CXXFLAGS ?= -O3 -std=c++17
 
-.PHONY: all clean
+BUILD_DIR := build
 
-all: day0_smoke
+.PHONY: all day0 day1 clean
 
-day0_smoke: day00_env/day0_smoke.cu
+all: day0 day1
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+# Day 00: CUDA environment smoke test
+day0: $(BUILD_DIR)/day0_smoke
+
+$(BUILD_DIR)/day0_smoke: day00_env/day0_smoke.cu | $(BUILD_DIR)
 	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
 
+# Day 01: Hello GPU threads
+day1: $(BUILD_DIR)/day01_hello_threads
+
+$(BUILD_DIR)/day01_hello_threads: day01_hello_threads/day01_hello_threads.cu | $(BUILD_DIR)
+	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
+
+# Remove generated binaries
 clean:
-	rm -f day0_smoke *.o
+	rm -rf $(BUILD_DIR)

@@ -2,7 +2,7 @@
 #include <cuda_runtime.h>
 
 __global__ void ping_gpu() {
-    printf("Hello from GPU thread");
+    printf("Hello from GPU");
 }
 
 int main() {
