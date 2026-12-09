@@ -1,4 +1,4 @@
-#include <cstdio.h>
+#include <cstdio>
 #include <cuda_runtime.h>
 
 __global__ void ping_gpu() {
@@ -11,9 +11,9 @@ int main() {
 
     cudaDeviceProp prop{};
     cudaGetDeviceProperties(&prop, 0);
-    printf("Device 0: %s\n", prop.name)
+    printf("Device 0: %s\n", prop.name);
 
-    ping_gpu << blocks, threads >> ();
+    ping_gpu <<< blocks, threads>>> ();
     cudaDeviceSynchronize();
     cudaError_t err = cudaGetLastError();
     printf("Status: %s\n", cudaGetErrorString(err));
