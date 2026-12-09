@@ -1,0 +1,15 @@
+*.o
+*.out
+*.exe
+build/
+bin/
+day0_smoke
+
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+*.qdrep
+
+.DS_Store
+*~
+*.swp
