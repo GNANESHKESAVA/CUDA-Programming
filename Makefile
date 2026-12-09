@@ -24,6 +24,12 @@ day1: $(BUILD_DIR)/day01_hello_threads
 $(BUILD_DIR)/day01_hello_threads: day01_hello_threads/day01_hello_threads.cu | $(BUILD_DIR)
 	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
 
+# Day 02: Hello GPU threads
+day2: $(BUILD_DIR)/day02_1d_elementwise
+
+$(BUILD_DIR)/day02_1d_elementwise: day02_1d_elementwise/vec_add.cu | $(BUILD_DIR)
+	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
+
 # Remove generated binaries
 clean:
 	rm -rf $(BUILD_DIR)
