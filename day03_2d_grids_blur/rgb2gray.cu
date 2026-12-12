@@ -11,13 +11,13 @@ __global__ void rgb2gray( const unsigned char* rgb, unsigned char* gray, int wid
     if (x >= width || y >= height)
         return;
 
-    int pixel = y * width + x;
-    int rgb_idx = pixel * 3;
+    int pixel_idx = y * width + x;
+    int rgb_idx = pixel_idx * 3;
     unsigned char r = rgb[rgb_idx];
     unsigned char g = rgb[rgb_idx + 1];
     unsigned char b = rgb[rgb_idx + 2];
     float value = 0.299f * r + 0.587f * g + 0.114f * b;
-    gray[pixel] = (unsigned char)roundf(value);
+    gray[pixel_idx] = (unsigned char)roundf(value);
 }
 
 void cpu_rgb2gray( const unsigned char* rgb, unsigned char* gray, int width, int height ) {

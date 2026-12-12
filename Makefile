@@ -48,9 +48,9 @@ $(BUILD_DIR)/rgb2gray: day03_2d_grids_blur/rgb2gray.cu \
                        day03_2d_grids_blur/cuda_utils.cuh | $(BUILD_DIR)
 	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
 
-# $(BUILD_DIR)/box_blur: day03_2d_grids_blur/box_blur.cu \
-#                        day03_2d_grids_blur/cuda_utils.cuh | $(BUILD_DIR)
-# 	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
+$(BUILD_DIR)/box_blur: day03_2d_grids_blur/box_blur.cu \
+                       day03_2d_grids_blur/cuda_utils.cuh | $(BUILD_DIR)
+	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
 
 # Clean build files
 clean:
