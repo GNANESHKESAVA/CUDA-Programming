@@ -5,10 +5,10 @@ CXXFLAGS ?= -O3 -std=c++17
 
 BUILD_DIR := build
 
-.PHONY: all day0 day1 day2 day3 clean
+.PHONY: all day0 day1 day2 day3 day4 clean
 
 # Build everything
-all: day0 day1 day2 day3
+all: day0 day1 day2 day3 day4
 
 # Create build directory
 $(BUILD_DIR):
@@ -51,6 +51,13 @@ $(BUILD_DIR)/rgb2gray: day03_2d_grids_blur/rgb2gray.cu \
 $(BUILD_DIR)/box_blur: day03_2d_grids_blur/box_blur.cu \
                        day03_2d_grids_blur/cuda_utils.cuh | $(BUILD_DIR)
 	$(NVCC) $(ARCH) $(CXXFLAGS) $< -o $@
+
+# Day 04 - Global Memory Coalescing Benchmark
+day4: $(BUILD_DIR)/coalesced_vs_strided
+
+$(BUILD_DIR)/coalesced_vs_strided: day04_coalescing_bench/coalesced_vs_strided.cu \
+                                     day03_2d_grids_blur/cuda_utils.cuh | $(BUILD_DIR)
+	$(NVCC) $(ARCH) $(CXXFLAGS) -Iday03_2d_grids_blur $< -o $@
 
 # Clean build files
 clean:
